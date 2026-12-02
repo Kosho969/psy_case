@@ -1,0 +1,562 @@
+/* El árbol de M60
+   Concepto: la presentación sube por el árbol. La raíz vive bajo tierra (fondo oscuro de suelo),
+   el tronco a la altura de la corteza (verde salvia y café) y el fruto en el cielo (azul con mango).
+   Una sola apariencia diseñada para proyector; los colores son explícitos en cada parte. */
+
+:root {
+  --soil: #2a1f18;
+  --soil-2: #3b2b20;
+  --root: #e3a35a;
+  --bark: #6b4630;
+  --bark-2: #8a5f40;
+  --leaf: #2f6b45;
+  --leaf-2: #6fa36b;
+  --mango: #f2a623;
+  --mango-deep: #d9731a;
+  --sky: #e2eef4;
+  --sage: #e4ebdf;
+  --ink: #1d2620;
+  --ink-soft: #4a5a4f;
+  --cream-ink: #f3eadc;
+  --cream-soft: #cbbba6;
+  --alert: #b3412f;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--soil);
+}
+
+:is(.reveal, .reader) {
+  font-family: var(--font-body);
+  font-size: 27px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+:is(.reveal, .reader) .slides {
+  text-align: left;
+}
+:is(.reveal, .reader) .slides > section {
+  padding: 62px 64px 54px !important;
+  height: 100%;
+  box-sizing: border-box;
+}
+:is(.reveal, .reader) h1,
+:is(.reveal, .reader) h2,
+:is(.reveal, .reader) h3,
+:is(.reveal, .reader) h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+:is(.reveal, .reader) h1 { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; }
+:is(.reveal, .reader) h2 { font-size: 52px; margin-bottom: 22px; }
+:is(.reveal, .reader) h3 { font-size: 28px; margin-bottom: 8px; }
+:is(.reveal, .reader) h4 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0; }
+:is(.reveal, .reader) p { margin: 0 0 12px; }
+:is(.reveal, .reader) ul { margin: 0; padding-left: 1.1em; }
+:is(.reveal, .reader) li { margin-bottom: 6px; }
+:is(.reveal, .reader) li::marker { color: var(--accent, var(--leaf)); }
+:is(.reveal, .reader) strong { font-weight: 700; }
+:is(.reveal, .reader) em { font-style: italic; }
+:is(.reveal, .reader) a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+:is(.reveal, .reader) :focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
+
+/* ——— Colores por parte del árbol ——— */
+:is(.reveal, .reader) section.p-apertura { --accent: var(--leaf); --muted: var(--ink-soft); --panel: rgba(255, 255, 255, 0.62); --line: rgba(29, 38, 32, 0.16); color: var(--ink); }
+:is(.reveal, .reader) section.p-raiz { --accent: var(--root); --muted: var(--cream-soft); --panel: rgba(255, 244, 228, 0.07); --line: rgba(243, 234, 220, 0.2); color: var(--cream-ink); }
+:is(.reveal, .reader) section.p-tronco { --accent: var(--bark); --muted: #55604f; --panel: rgba(255, 255, 255, 0.66); --line: rgba(107, 70, 48, 0.22); color: var(--ink); }
+:is(.reveal, .reader) section.p-fruto { --accent: var(--mango-deep); --muted: #4b5c66; --panel: rgba(255, 255, 255, 0.7); --line: rgba(29, 38, 32, 0.15); color: var(--ink); }
+:is(.reveal, .reader) section.p-refs { --accent: var(--leaf); --muted: var(--ink-soft); --panel: #fff; --line: rgba(29, 38, 32, 0.15); color: var(--ink); }
+
+/* ——— Piezas comunes ——— */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.eyebrow svg { width: 20px; height: 20px; }
+.lead { font-size: 28px; color: var(--muted); max-width: 30em; }
+.muted { color: var(--muted); }
+.small { font-size: 21.5px; }
+.xsmall { font-size: 17px; }
+
+.grid { display: grid; gap: 22px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g-7-5 { grid-template-columns: 7fr 5fr; }
+.g-5-7 { grid-template-columns: 5fr 7fr; }
+.grid > * { min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+/* Sustento teórico: la caja que lleva la cita APA */
+.theory {
+  position: relative;
+  background: var(--panel);
+  border-left: 5px solid var(--leaf);
+  border-radius: 4px 14px 14px 4px;
+  padding: 16px 22px 14px;
+  font-size: 22.5px;
+}
+.p-raiz .theory { border-left-color: var(--leaf-2); }
+.theory .theory-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 6px;
+}
+.p-raiz .theory .theory-tag { color: var(--leaf-2); }
+.theory .theory-tag svg { width: 17px; height: 17px; }
+.theory p:last-child { margin-bottom: 0; }
+
+/* Palabras de M60 */
+.quote {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+.quote-mark { color: var(--accent); font-weight: 800; }
+.quote-by { font-size: 18px; color: var(--muted); margin-top: 10px; letter-spacing: 0.04em; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.chip svg { width: 16px; height: 16px; }
+.chip--accent { background: var(--accent); color: #fff; border-color: transparent; }
+
+.icon-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+}
+.p-raiz .icon-badge { color: var(--soil); }
+.icon-badge svg { width: 28px; height: 28px; }
+
+.label-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; align-items: baseline; }
+.label-list dt { font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.label-list dd { margin: 0; font-size: 22px; }
+
+.logro, .limite {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.logro svg, .limite svg { flex: none; width: 22px; height: 22px; margin-top: 4px; }
+.logro svg { color: var(--leaf); }
+.limite svg { color: var(--mango-deep); }
+
+/* ——— APA 7: figuras y tablas ——— */
+.apa-label { font-weight: 700; font-size: 19px; margin: 0; }
+.apa-title { font-style: italic; font-size: 19px; margin: 0 0 10px; }
+.apa-note { font-size: 15px; margin: 8px 0 0; color: var(--muted); }
+.apa-note em { color: inherit; }
+
+table.apa {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 22px;
+}
+table.apa th,
+table.apa td { text-align: left; padding: 9px 14px; vertical-align: top; }
+table.apa thead th { border-top: 2px solid currentColor; border-bottom: 1px solid currentColor; font-weight: 700; }
+table.apa tbody tr:last-child td { border-bottom: 2px solid currentColor; }
+table.apa td.num { font-variant-numeric: tabular-nums; width: 3em; }
+
+/* ——— Lista de referencias APA 7: sangría francesa, orden alfabético ——— */
+.refs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.refs li {
+  padding-left: 1.27cm;
+  text-indent: -1.27cm;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.refs-title { text-align: center; font-family: var(--font-body) !important; font-size: 30px !important; letter-spacing: 0 !important; margin-bottom: 22px !important; }
+
+/* ——— Árbol SVG ——— */
+.tree { width: 100%; height: 100%; overflow: visible; }
+.tree .t-ground path { stroke: var(--tree-ground, rgba(120, 90, 60, 0.5)); stroke-width: 3; fill: none; stroke-linecap: round; }
+.tree .t-roots path { stroke: var(--root); stroke-width: 7; fill: none; stroke-linecap: round; }
+.tree .t-trunk path:first-child { fill: var(--bark); }
+.tree .t-ring { fill: none; stroke: var(--bark-2); stroke-width: 2.5; stroke-linecap: round; }
+.tree .t-canopy circle { fill: var(--leaf); }
+.tree .t-canopy circle:nth-child(2n) { fill: #3a7c50; }
+.tree .t-canopy circle:nth-child(3) { fill: #2a6140; }
+.tree .t-fruit ellipse { fill: var(--mango); stroke: var(--mango-deep); stroke-width: 2; }
+.tree .t-fruit path { fill: none; stroke: var(--leaf-2); stroke-width: 3; stroke-linecap: round; }
+.tree g { transition: opacity 0.5s ease, filter 0.5s ease; }
+.tree--raiz .t-trunk, .tree--raiz .t-canopy, .tree--raiz .t-fruits,
+.tree--tronco .t-roots, .tree--tronco .t-canopy, .tree--tronco .t-fruits,
+.tree--fruto .t-roots, .tree--fruto .t-trunk { opacity: 0.22; }
+.tree--raiz .t-roots { filter: drop-shadow(0 0 10px rgba(227, 163, 90, 0.75)); }
+.tree--tronco .t-trunk { filter: drop-shadow(0 0 12px rgba(138, 95, 64, 0.6)); }
+.tree--fruto .t-fruits { filter: drop-shadow(0 0 8px rgba(242, 166, 35, 0.8)); }
+
+/* ——— Mini-árbol de navegación (fijo) ——— */
+.minitree {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink);
+}
+.minitree .mt-svg { width: 34px; height: 40px; }
+.minitree button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.minitree button[aria-current='true'] { background: var(--ink); color: #fff; }
+.minitree button:hover { background: rgba(0, 0, 0, 0.08); }
+.minitree button[aria-current='true']:hover { background: var(--ink); }
+body.on-apertura .minitree { opacity: 0; pointer-events: none; }
+.minitree { transition: opacity 0.4s ease; }
+
+/* Controles de Reveal en tono del árbol */
+:is(.reveal, .reader) .controls { color: var(--mango); }
+:is(.reveal, .reader) .progress { color: var(--mango); height: 5px; }
+:is(.reveal, .reader) .slide-number { background: rgba(0, 0, 0, 0.35); font-family: var(--font-display); font-size: 13px; border-radius: 6px; right: 12px; bottom: 12px; }
+
+/* ——— Portada ——— */
+.cover { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; height: 100%; align-items: center; }
+.cover-logo { width: 74px; height: auto; margin-bottom: 12px; }
+.cover h1 { color: var(--ink); }
+.cover h1 .m60 { color: var(--leaf); }
+.cover .subtitle { font-family: var(--font-display); font-size: 27px; font-weight: 500; color: var(--ink-soft); margin: 12px 0 18px; max-width: 22em; }
+.cover .meta { font-size: 16.5px; color: var(--ink-soft); line-height: 1.45; display: grid; gap: 2px; }
+.cover .meta strong { color: var(--ink); }
+.cover .tree-wrap { height: 560px; }
+
+/* ——— Separadores de parte ——— */
+.divider { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; height: 100%; }
+.divider .tree-wrap { height: 590px; }
+.divider .part-num { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.divider h2 { font-size: 104px; margin: 6px 0 8px; letter-spacing: -0.03em; }
+.divider .part-sub { font-size: 30px; color: var(--muted); margin-bottom: 28px; font-family: var(--font-display); }
+.divider .analogy { font-size: 23px; max-width: 24em; border-top: 1px solid var(--line); padding-top: 18px; }
+.p-raiz.divider-slide .tree { --tree-ground: rgba(227, 163, 90, 0.45); }
+
+/* ——— Línea de vida (raíz) ——— */
+.lifeline { position: relative; display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; height: 470px; margin-top: 4px; }
+.lifeline::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: linear-gradient(90deg, var(--root), var(--leaf-2)); border-radius: 4px; transform-origin: left; transform: scaleX(var(--grow, 1)); }
+.lifeline .ev { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lifeline .ev .dot { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--soil); border: 3px solid var(--root); display: grid; place-items: center; color: var(--root); z-index: 2; }
+.lifeline .ev .dot svg { width: 20px; height: 20px; }
+.lifeline .ev .txt { position: absolute; left: -8px; right: -8px; font-size: 15.5px; line-height: 1.3; color: var(--cream-ink); }
+.lifeline .ev .age { display: block; font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--root); margin-bottom: 3px; }
+.lifeline .ev:nth-child(odd) .txt { bottom: calc(50% + 32px); }
+.lifeline .ev:nth-child(even) .txt { top: calc(50% + 32px); }
+.lifeline .ev .stem { position: absolute; left: 50%; width: 1px; background: rgba(227, 163, 90, 0.45); }
+.lifeline .ev:nth-child(odd) .stem { bottom: calc(50% + 20px); height: 10px; }
+.lifeline .ev:nth-child(even) .stem { top: calc(50% + 20px); height: 10px; }
+.lifeline .ev.now .dot { background: var(--leaf-2); border-color: var(--leaf-2); color: var(--soil); }
+.lifeline .ev.good .dot { border-color: var(--leaf-2); color: var(--leaf-2); }
+
+/* ——— Genograma ——— */
+.geno-img { background: #fff; border-radius: 12px; padding: 10px; }
+.geno-img img { display: block; width: 100%; height: auto; max-height: 470px; object-fit: contain; }
+.geno-svg { background: #fff; border-radius: 12px; padding: 6px 8px; color: #1d2620; }
+.geno-svg svg { display: block; width: 100%; height: auto; max-height: 488px; }
+.option-badge { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: var(--mango); color: var(--soil); }
+
+/* ——— Raíces: factores ——— */
+.factor-col h3 { display: flex; align-items: center; gap: 10px; font-size: 28px; margin-bottom: 14px; }
+.factor-col h3 svg { width: 24px; height: 24px; color: var(--accent); }
+.factor-col ul { font-size: 23px; }
+.factor-col li { margin-bottom: 10px; }
+.factor-col.healthy h3 svg, .factor-col.healthy li::marker { color: var(--leaf-2); }
+.root-strip { height: 70px; margin: -6px 0 10px; }
+.root-strip path { fill: none; stroke-width: 5; stroke-linecap: round; }
+
+/* Indicadores */
+.meter { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.meter .name { font-family: var(--font-display); font-weight: 600; font-size: 26px; }
+.meter .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.meter .bars span { height: 16px; border-radius: 6px; background: rgba(243, 234, 220, 0.16); }
+.meter .bars span.on { background: var(--root); }
+.meter .value { font-size: 21px; color: var(--muted); }
+.meter .value strong { color: var(--cream-ink); }
+
+/* Creencias */
+.belief { padding: 20px 24px; border-radius: 14px; font-family: var(--font-display); font-weight: 500; font-size: 29px; line-height: 1.2; }
+.belief.weight { background: rgba(0, 0, 0, 0.28); border: 1px dashed rgba(227, 163, 90, 0.55); }
+.belief.hold { background: rgba(111, 163, 107, 0.16); border: 1px solid rgba(111, 163, 107, 0.55); }
+
+/* Erikson */
+.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; margin: 10px 0 18px; }
+.stage { padding: 28px 28px; border: 1px solid var(--line); background: var(--panel); }
+.stage:first-child { border-radius: 14px 0 0 14px; }
+.stage:last-child { border-radius: 0 14px 14px 0; border-left: 0; }
+.stage h3 { font-size: 30px; margin-bottom: 12px; }
+.stage-marker { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); background: var(--root); color: var(--soil); font-weight: 700; font-size: 16px; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+/* ——— Tronco: sesiones ——— */
+.sessions { display: grid; grid-template-columns: 150px repeat(13, 1fr); gap: 18px 4px; margin-top: 18px; align-items: center; font-size: 17px; }
+.sessions .rowlabel { font-size: 17px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.sessions .num { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 20px; width: 42px; height: 42px; line-height: 42px; margin: 0 auto; border-radius: 50%; background: var(--bark); color: #fff; font-variant-numeric: tabular-nums; }
+.sessions .phase { border-radius: 10px; padding: 14px 14px; color: #fff; min-height: 200px; display: flex; flex-direction: column; gap: 8px; font-size: 19px; line-height: 1.25; }
+.sessions .phase strong { font-family: var(--font-display); font-size: 23px; line-height: 1.1; }
+.sessions .phase svg { width: 24px; height: 24px; }
+.ph1 { background: #6b4630; } .ph2 { background: #2f6b45; } .ph3 { background: #8a5a2b; } .ph4 { background: #3f6f7a; } .ph5 { background: #5e4a6e; }
+.sessions .track { height: 18px; border-radius: 9px; }
+.sessions .track.mood { background: repeating-linear-gradient(90deg, var(--mango) 0 18px, #f6c768 18px 22px); }
+.sessions .track.psy { background: var(--leaf-2); }
+.sessions .dotcell { display: grid; place-items: center; }
+.sessions .dotcell span { width: 18px; height: 18px; border-radius: 50%; background: var(--leaf-2); }
+
+/* Intervención: plantilla */
+.intv { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; }
+.intv > * { min-width: 0; }
+.intv-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.intv-head h2 { margin: 0; }
+.session-chip { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.say { font-size: 23px; }
+
+/* Árbol de mango: rama que busca la luz */
+.mango-scene { position: relative; height: 500px; }
+.mango-scene svg { width: 100%; height: 100%; overflow: visible; }
+.mango-scene .ms-branch { fill: none; stroke: var(--bark); stroke-width: 11; stroke-linecap: round; }
+.mango-scene .ms-leaf { fill: var(--leaf-2); }
+.mango-scene .ms-sun { fill: var(--mango); }
+.mango-scene .ms-ray { stroke: var(--mango); stroke-width: 5; stroke-linecap: round; }
+.mango-scene .ms-trunk { fill: var(--bark); }
+.mango-scene .ms-canopy circle { fill: var(--leaf); }
+.mango-scene .ms-fruit { fill: var(--mango); stroke: var(--mango-deep); stroke-width: 2; }
+.mango-scene .ms-ground { stroke: rgba(107, 70, 48, 0.4); stroke-width: 3; }
+.illus-note { font-size: 14px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+/* Respiración */
+.breath-wrap { display: grid; place-items: center; height: 380px; position: relative; }
+.breath { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #a9cfa3, var(--leaf-2) 55%, var(--leaf)); box-shadow: 0 0 0 18px rgba(111, 163, 107, 0.18), 0 0 0 40px rgba(111, 163, 107, 0.08); animation: breathe 10s ease-in-out infinite; }
+.breath-label { position: absolute; font-family: var(--font-display); font-weight: 700; font-size: 28px; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+.breath-label.in { animation: lblIn 10s infinite; }
+.breath-label.out { animation: lblOut 10s infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.78); } 45%, 55% { transform: scale(1.12); } }
+@keyframes lblIn { 0%, 44% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes lblOut { 0%, 44% { opacity: 0; } 50%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Música */
+.eq { display: flex; gap: 8px; align-items: flex-end; height: 70px; }
+.eq span { width: 12px; height: 40px; border-radius: 6px; background: var(--bark-2); animation: eq 1.4s ease-in-out infinite; }
+.eq span:nth-child(odd) { height: 60px; } .eq span:nth-child(3n) { height: 26px; }
+.eq span:nth-child(2) { animation-delay: -0.3s; } .eq span:nth-child(3) { animation-delay: -0.7s; } .eq span:nth-child(4) { animation-delay: -1s; } .eq span:nth-child(5) { animation-delay: -0.5s; } .eq span:nth-child(6) { animation-delay: -0.9s; }
+@keyframes eq { 0%, 100% { height: 18px; } 50% { height: 66px; } }
+
+/* Multicultural */
+.worlds { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+.worlds .bridge { display: grid; place-items: center; color: var(--bark); }
+.worlds .bridge svg { width: 40px; height: 40px; }
+
+/* ——— Fruto: los cinco mangos ——— */
+.orchard { display: grid; grid-template-columns: 470px 1fr; gap: 30px; height: 560px; }
+.orchard > * { min-width: 0; }
+.canopy-stage { position: relative; }
+.canopy-stage .tree { position: absolute; inset: 0; }
+.mango-btn {
+  position: absolute;
+  width: 70px;
+  height: 82px;
+  margin: -41px 0 0 -35px;
+  border: 0;
+  cursor: pointer;
+  border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #ffd57a, var(--mango) 45%, var(--mango-deep));
+  color: var(--soil);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transform: rotate(-12deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.mango-btn:hover { transform: rotate(-12deg) scale(1.08); }
+.mango-btn[aria-pressed='true'] { box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--mango-deep), 0 6px 16px rgba(0, 0, 0, 0.3); transform: rotate(-12deg) scale(1.12); }
+.mango-btn.ripening { background: radial-gradient(circle at 35% 30%, #e1ef9a, #b9cf5a 45%, #8aa53a); }
+.fruit-panel { background: rgba(255, 255, 255, 0.82); border-radius: 18px; padding: 24px 28px; border: 1px solid var(--line); }
+.fruit-panel h3 { font-size: 27px; margin-bottom: 14px; }
+.fruit-panel dl { display: grid; gap: 12px; margin: 0; font-size: 22px; }
+.fruit-panel dt { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.fruit-panel dt svg { width: 16px; height: 16px; }
+.fruit-panel dd { margin: 0; }
+.fruit-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; color: var(--muted); margin-top: 8px; }
+.fruit-legend i { display: inline-block; width: 14px; height: 17px; border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%; vertical-align: -3px; margin-right: 6px; }
+
+.closing-quote { display: grid; place-items: center; text-align: center; height: 100%; }
+.closing-quote .quote { font-size: 54px; max-width: 18em; }
+
+/* Notas del orador ocultas */
+:is(.reveal, .reader) aside.notes { display: none; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .breath, .breath-label, .eq span { animation: none !important; }
+  .breath-label.out { display: none; }
+  .tree g { transition: none; }
+}
+
+@media print {
+  .minitree { display: none !important; }
+}
+
+/* Ajustes de densidad por diapositiva */
+#quien .panel h3 { font-size: 30px; }
+#raices-sostienen .factor-col ul { font-size: 24px; }
+#indicadores .grid.g4 .panel { padding: 24px; }
+#conceptualizacion .a-in p, #conceptualizacion > .grid p { font-size: 26px; }
+:is(.reveal, .reader) .lifeline .ev .txt { font-size: 16.5px; }
+.lifeline { height: 500px; }
+
+/* ===================================================================
+   MODO LECTURA (pantallas angostas, ≤ 760 px)
+   Sin escalado de diapositivas: el contenido se reacomoda en una columna
+   con scroll vertical y tamaños de texto normales.
+   =================================================================== */
+html.is-reader, body.is-reader { height: auto; overflow: auto; background: var(--soil); }
+.reader { font-size: 16.5px; line-height: 1.5; }
+.reader .slides { display: block; }
+.reader .slides > section {
+  display: block;
+  height: auto !important;
+  min-height: 0;
+  padding-block: 56px 40px !important;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(16px, env(safe-area-inset-right, 0px)) !important;
+  position: relative;
+  scroll-margin-top: 0;
+}
+.reader .slides > section + section { border-top: 1px solid rgba(127, 127, 127, 0.18); }
+.reader aside.notes { display: none; }
+.reader h1 { font-size: 44px; }
+.reader h2 { font-size: 30px; margin-bottom: 14px; }
+.reader h3 { font-size: 20px; }
+.reader h4 { font-size: 18px; }
+.reader .small, .reader .say, .reader .label-list dd, .reader .factor-col ul, .reader #raices-sostienen .factor-col ul,
+.reader .fruit-panel dl, .reader .theory, .reader #conceptualizacion p { font-size: 16px !important; }
+.reader .xsmall { font-size: 14px; }
+.reader .quote { font-size: 22px !important; }
+.reader .belief { font-size: 19px; padding: 14px 16px; }
+.reader .eyebrow { font-size: 13px; }
+.reader .grid.g2, .reader .grid.g3, .reader .grid.g-7-5, .reader .grid.g-5-7,
+.reader .intv, .reader .cover, .reader .divider, .reader .stages, .reader .worlds, .reader .orchard { grid-template-columns: 1fr !important; height: auto; gap: 18px; }
+.reader .grid.g4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+.reader ul[style*='columns'] { columns: 1 !important; }
+.reader .stage, .reader .stage:first-child, .reader .stage:last-child { border-radius: 14px; border-left: 1px solid var(--line); }
+.reader .stages { gap: 12px; margin-top: 26px; }
+.reader .stage-marker { top: -22px; }
+.reader .worlds .bridge { transform: rotate(90deg); }
+.reader .cover .tree-wrap, .reader .divider .tree-wrap { height: 240px; max-width: 220px; }
+.reader .divider h2 { font-size: 52px; }
+.reader .divider .part-sub { font-size: 20px; margin-bottom: 14px; }
+.reader .divider .analogy { font-size: 16px; }
+.reader .cover .subtitle { font-size: 19px; }
+.reader .cover .meta { font-size: 14px; }
+.reader .icon-badge { width: 42px; height: 42px; border-radius: 12px; }
+.reader .icon-badge svg { width: 22px; height: 22px; }
+.reader .intv-head { gap: 12px; }
+.reader .option-badge { top: 14px; font-size: 11px; }
+.reader .meter .name { font-size: 18px; }
+.reader .meter .value { font-size: 14.5px; }
+
+/* Línea de vida vertical */
+.reader .lifeline { display: flex; flex-direction: column; height: auto; gap: 14px; padding-left: 4px; }
+.reader .lifeline::before { left: 23px; right: auto; top: 6px; bottom: 6px; width: 4px; height: auto; margin: 0; transform: none; background: linear-gradient(180deg, var(--root), var(--leaf-2)); }
+.reader .lifeline .ev { flex-direction: row; align-items: flex-start; text-align: left; gap: 14px; }
+.reader .lifeline .ev .dot { position: relative; top: auto; left: auto; margin: 0; flex: none; }
+.reader .lifeline .ev .txt { position: static !important; font-size: 15px !important; }
+.reader .lifeline .ev .stem { display: none; }
+
+/* Figuras anchas: scroll horizontal dentro de su contenedor */
+.reader .geno-img, .reader .geno-svg, .reader .sessions-scroll { overflow-x: auto; }
+.reader .geno-img img, .reader .geno-svg svg { width: 760px; max-width: none; max-height: none; }
+.reader .sessions { min-width: 860px; }
+.reader .sessions-scroll::after { content: 'Desliza para ver todo →'; display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.reader .geno-svg::after, .reader .geno-img::after { content: none; }
+
+.reader .mango-scene { height: 300px; }
+.reader .breath-wrap { height: 240px; }
+.reader .breath { width: 150px; height: 150px; }
+.reader .canopy-stage { width: 100%; max-width: 340px; aspect-ratio: 470 / 520; margin: 0 auto; }
+.reader .mango-btn { width: 52px; height: 62px; margin: -31px 0 0 -26px; font-size: 22px; }
+.reader .orchard { height: auto; }
+.reader .closing-quote { height: auto; padding-block: 30px; }
+.reader .closing-quote .quote { font-size: 28px !important; }
+.reader table.apa { font-size: 15px; }
+.reader table.apa th, .reader table.apa td { padding: 7px 8px; }
+.reader .refs { font-size: 14.5px; }
+.reader .refs-title { font-size: 22px !important; }
+.reader .apa-label, .reader .apa-title { font-size: 15px; }
+.reader .apa-note { font-size: 13px; }
+.reader .row[style*='nowrap'] { flex-wrap: nowrap; }
+.reader #psicoeducacion .row[style*='nowrap'] { flex-wrap: wrap !important; }
+.reader .minitree { top: calc(8px + env(safe-area-inset-top, 0px)); }
+.reader .slides > section { padding-top: 76px !important; }
+.reader .sessions .phase { min-height: 150px; font-size: 13.5px; padding: 10px; }
+.reader .sessions .phase strong { font-size: 15.5px; }
+.reader .sessions .num { width: 32px; height: 32px; line-height: 32px; font-size: 15px; }
