@@ -15,11 +15,12 @@ import apertura from './slides/00-apertura.html?raw';
 import raiz from './slides/01-raiz.html?raw';
 import tronco from './slides/02-tronco.html?raw';
 import fruto from './slides/03-fruto.html?raw';
-import referencias from './slides/04-referencias.html?raw';
+import preguntas from './slides/04-preguntas.html?raw';
+import referencias from './slides/05-referencias.html?raw';
 
 // ——— 1. Montar diapositivas ———
 const slidesEl = document.getElementById('slides');
-slidesEl.innerHTML = [apertura, raiz, tronco, fruto, referencias].join('\n');
+slidesEl.innerHTML = [apertura, raiz, tronco, fruto, preguntas, referencias].join('\n');
 
 // Árboles SVG
 document.querySelectorAll('[data-tree]').forEach((el) => {
@@ -34,6 +35,7 @@ const BACKGROUNDS = {
   tronco: 'linear-gradient(180deg, #e9eee4 0%, #dfe7d8 100%)',
   fruto: 'linear-gradient(180deg, #dcebf3 0%, #eef4f2 70%, #f4f0df 100%)',
   refs: '#fbfbf8',
+  preguntas: 'radial-gradient(ellipse at 50% 35%, #fff6e2 0%, #e6f0ea 60%, #d9e8dc 100%)',
 };
 const sections = [...slidesEl.children].filter((n) => n.tagName === 'SECTION');
 sections.forEach((s) => {

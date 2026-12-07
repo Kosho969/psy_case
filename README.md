@@ -46,7 +46,6 @@ Las fuentes vienen incluidas en el proyecto, así que **funciona sin internet** 
 
 ## Pendiente antes de la defensa
 
-- [ ] **Elegir el genograma**: hay dos diapositivas, *Opción A* (imagen original recortada) y *Opción B* (redibujado). Borra la sección que no uses en `src/slides/01-raiz.html` (ids `genograma-a` y `genograma-b`).
 - [ ] Confirmar la fecha de la portada (`src/slides/00-apertura.html`).
 
 ## Editar el contenido
@@ -57,7 +56,8 @@ Las fuentes vienen incluidas en el proyecto, así que **funciona sin internet** 
 | `src/slides/01-raiz.html` | Parte 1 |
 | `src/slides/02-tronco.html` | Parte 2 |
 | `src/slides/03-fruto.html` | Parte 3 |
-| `src/slides/04-referencias.html` | Referencias APA 7 |
+| `src/slides/04-preguntas.html` | Dudas y preguntas |
+| `src/slides/05-referencias.html` | Referencias APA 7 (respaldo, después de las preguntas) |
 | `src/styles/theme.css` | Colores, tipografía y diseño |
 | `src/main.js` | Navegación y animaciones |
 | `src/icons.js` | Íconos de [Lucide](https://lucide.dev/icons) usados |
@@ -69,8 +69,8 @@ Cada diapositiva tiene sus notas del orador en `<aside class="notes">` y su dura
 - Citas en el texto (Autor, año), *et al.* desde tres autores y "y" entre autores (versión en español). Varias obras en un mismo paréntesis van en orden alfabético.
 - Sigla definida en la primera cita: American Counseling Association [ACA], 2014. Después, ACA, 2014.
 - Figuras y tablas: número en **negrita**, título en *cursiva* debajo y *Nota.* al pie.
-- Referencias en orden alfabético con sangría francesa (1.27 cm), cursivas en títulos de libros y en revista y volumen, DOI como URL y guion medio en los rangos de páginas.
-- Solo aparecen las obras citadas en la presentación: 14, todas verificadas.
+- En las diapositivas con sustento teórico, el texto es del caso y la cita va al pie (`<p class="source">`). La explicación teórica está en las notas del orador.
+- La lista de referencias va como respaldo después de *Dudas y preguntas*: no se presenta, pero está disponible si el comité la pide. Orden alfabético, sangría francesa de 1.27 cm, cursivas, DOI como URL.
 
 ## Publicar en GitHub Pages
 

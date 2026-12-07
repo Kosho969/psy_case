@@ -74,6 +74,7 @@ body {
 :is(.reveal, .reader) section.p-raiz { --accent: var(--root); --muted: var(--cream-soft); --panel: rgba(255, 244, 228, 0.07); --line: rgba(243, 234, 220, 0.2); color: var(--cream-ink); }
 :is(.reveal, .reader) section.p-tronco { --accent: var(--bark); --muted: #55604f; --panel: rgba(255, 255, 255, 0.66); --line: rgba(107, 70, 48, 0.22); color: var(--ink); }
 :is(.reveal, .reader) section.p-fruto { --accent: var(--mango-deep); --muted: #4b5c66; --panel: rgba(255, 255, 255, 0.7); --line: rgba(29, 38, 32, 0.15); color: var(--ink); }
+:is(.reveal, .reader) section.p-preguntas,
 :is(.reveal, .reader) section.p-refs { --accent: var(--leaf); --muted: var(--ink-soft); --panel: #fff; --line: rgba(29, 38, 32, 0.15); color: var(--ink); }
 
 /* ——— Piezas comunes ——— */
@@ -322,9 +323,15 @@ body.on-apertura .minitree { opacity: 0; pointer-events: none; }
 /* ——— Genograma ——— */
 .geno-img { background: #fff; border-radius: 12px; padding: 10px; }
 .geno-img img { display: block; width: 100%; height: auto; max-height: 470px; object-fit: contain; }
-.geno-svg { background: #fff; border-radius: 12px; padding: 6px 8px; color: #1d2620; }
-.geno-svg svg { display: block; width: 100%; height: auto; max-height: 488px; }
-.option-badge { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: var(--mango); color: var(--soil); }
+.geno-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 16px; align-items: stretch; }
+.geno-wrap .geno-img { display: flex; align-items: center; }
+.geno-key { background: #fff; border-radius: 12px; padding: 14px 16px; color: #1d2620; }
+.geno-key h4 { margin: 0 0 8px; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #1d2620; }
+.geno-key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.geno-key li { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.2; margin: 0; }
+.geno-key li::before { content: none; }
+.geno-key li.sep { margin-top: 6px; padding-top: 9px; border-top: 1px solid #e1e6e1; }
+.geno-key svg { flex: none; width: 44px; height: 24px; }
 
 /* ——— Raíces: factores ——— */
 .factor-col h3 { display: flex; align-items: center; gap: 10px; font-size: 28px; margin-bottom: 14px; }
@@ -520,7 +527,6 @@ html.is-reader, body.is-reader { height: auto; overflow: auto; background: var(-
 .reader .icon-badge { width: 42px; height: 42px; border-radius: 12px; }
 .reader .icon-badge svg { width: 22px; height: 22px; }
 .reader .intv-head { gap: 12px; }
-.reader .option-badge { top: 14px; font-size: 11px; }
 .reader .meter .name { font-size: 18px; }
 .reader .meter .value { font-size: 14.5px; }
 
@@ -533,11 +539,16 @@ html.is-reader, body.is-reader { height: auto; overflow: auto; background: var(-
 .reader .lifeline .ev .stem { display: none; }
 
 /* Figuras anchas: scroll horizontal dentro de su contenedor */
-.reader .geno-img, .reader .geno-svg, .reader .sessions-scroll { overflow-x: auto; }
-.reader .geno-img img, .reader .geno-svg svg { width: 760px; max-width: none; max-height: none; }
+.reader .geno-img, .reader .sessions-scroll { overflow-x: auto; }
+.reader .geno-img img { width: 760px; max-width: none; max-height: none; }
+.reader .geno-wrap { grid-template-columns: 1fr; }
+.reader .geno-key ul { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.reader .geno-key li { font-size: 14px; }
+.reader .geno-wrap .geno-img { display: block; }
+.reader .geno-key li.sep { margin-top: 0; padding-top: 0; border-top: 0; }
 .reader .sessions { min-width: 860px; }
 .reader .sessions-scroll::after { content: 'Desliza para ver todo →'; display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
-.reader .geno-svg::after, .reader .geno-img::after { content: none; }
+.reader .geno-img::after { content: none; }
 
 .reader .mango-scene { height: 300px; }
 .reader .breath-wrap { height: 240px; }
@@ -560,3 +571,21 @@ html.is-reader, body.is-reader { height: auto; overflow: auto; background: var(-
 .reader .sessions .phase { min-height: 150px; font-size: 13.5px; padding: 10px; }
 .reader .sessions .phase strong { font-size: 15.5px; }
 .reader .sessions .num { width: 32px; height: 32px; line-height: 32px; font-size: 15px; }
+
+/* ——— Sustento teórico: solo la cita, al pie de la diapositiva ——— */
+.source {
+  position: absolute; left: 64px; right: 160px; bottom: 16px; margin: 0;
+  display: flex; align-items: center; gap: 9px;
+  padding-top: 9px; border-top: 1px solid var(--line);
+  font-size: 19px; line-height: 1.3; color: var(--muted);
+}
+.source svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
+.reader .source { position: static; margin-top: 22px; font-size: 13.5px; align-items: flex-start; }
+
+/* ——— Dudas y preguntas ——— */
+.qa-icon { display: inline-grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; background: var(--mango); color: var(--soil); margin-bottom: 26px; box-shadow: 0 14px 40px rgba(217, 115, 26, .28); }
+.qa-icon svg { width: 68px; height: 68px; }
+h2.qa-title { font-size: 76px; font-style: normal; margin: 0 0 10px; }
+.reader h2.qa-title { font-size: 40px !important; }
+.reader .qa-icon { width: 90px; height: 90px; }
+.reader .qa-icon svg { width: 46px; height: 46px; }
