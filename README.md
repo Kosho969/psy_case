@@ -76,7 +76,7 @@ Cada diapositiva tiene sus notas del orador en `<aside class="notes">` y su dura
 
 1. Crea un repositorio en GitHub y súbelo:
    ```bash
-   git remote add origin https://github.com/USUARIO/arbol-m60.git
+   git remote add origin https://github.com/Kosho969/psy_case.git
    git push -u origin main
    ```
 2. En GitHub, ve a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**.

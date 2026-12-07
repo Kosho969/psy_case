@@ -589,3 +589,32 @@ h2.qa-title { font-size: 76px; font-style: normal; margin: 0 0 10px; }
 .reader h2.qa-title { font-size: 40px !important; }
 .reader .qa-icon { width: 90px; height: 90px; }
 .reader .qa-icon svg { width: 46px; height: 46px; }
+
+/* ——— Títulos de diapositivas con figura ——— */
+:is(.reveal, .reader) h2.h2-fig { margin-bottom: 10px; }
+.reveal .p-raiz .lifeline { height: 392px; }
+.geno-img img { max-height: 384px; }
+.geno-key { padding: 10px 14px; }
+.geno-key h4 { margin-bottom: 4px; }
+.geno-key ul { gap: 2px; }
+.geno-key li { font-size: 15px; }
+.geno-key li.sep { margin-top: 3px; padding-top: 5px; }
+.intv-head.wide { margin-bottom: 22px; }
+.intv-head.wide .icon-badge { flex: none; }
+
+/* ——— Objetivos en tarjetas ——— */
+.obj-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.obj-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px 20px; box-shadow: 0 6px 18px rgba(29, 38, 32, 0.06); }
+.obj-card > svg { position: absolute; top: 20px; right: 16px; width: 26px; height: 26px; color: var(--leaf); opacity: .7; }
+.obj-card p { margin: 14px 0 0; font-size: 20px; line-height: 1.35; }
+.obj-mango { display: grid; place-items: center; width: 48px; height: 54px; border-radius: 50% 50% 46% 54% / 58% 58% 42% 42%; background: radial-gradient(circle at 35% 30%, #ffd27a, var(--mango) 55%, var(--mango-deep)); color: var(--soil); font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+.obj-mango.ripening { background: radial-gradient(circle at 35% 30%, #e6f0a0, #b9cf5a 55%, #7fa14a); }
+.obj-foot { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 20px; color: var(--muted); }
+.obj-foot svg { width: 22px; height: 22px; color: var(--mango-deep); }
+.reader .obj-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+.reader .obj-card p { font-size: 15px; }
+.reader .obj-foot { font-size: 15px; }
+#sesiones .sessions { gap: 12px 4px; margin-top: 8px; }
+#sesiones .apa-note { margin-top: 14px; }
+.obj-card { padding: 24px 20px 24px; }
+.obj-card p { font-size: 21px; }
