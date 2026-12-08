@@ -40,7 +40,7 @@ Las fuentes vienen incluidas en el proyecto, así que **funciona sin internet** 
 | `B` | Pantalla en negro (pausa) |
 
 - El **mini-árbol** de la esquina superior derecha muestra la parte actual. Sus botones llevan a la raíz, el tronco o el fruto.
-- En **La cosecha**, haz clic en cada mango para mostrar su objetivo.
+- En **Resultados por objetivo**, haz clic en cada mango para mostrar su objetivo.
 - **PDF de respaldo:** abre `http://localhost:4173/?print-pdf` en Chrome, elige Imprimir y guarda como PDF (horizontal, sin márgenes, con gráficos de fondo).
 - En **celular** (≤ 760 px) se abre un modo lectura con scroll vertical y texto a tamaño normal.
 

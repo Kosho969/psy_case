@@ -369,7 +369,7 @@ body.on-apertura .minitree { opacity: 0; pointer-events: none; }
 .sessions .rowlabel { font-size: 17px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
 .sessions .num { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 20px; width: 42px; height: 42px; line-height: 42px; margin: 0 auto; border-radius: 50%; background: var(--bark); color: #fff; font-variant-numeric: tabular-nums; }
 .sessions .phase { border-radius: 10px; padding: 14px 14px; color: #fff; min-height: 200px; display: flex; flex-direction: column; gap: 8px; font-size: 19px; line-height: 1.25; }
-.sessions .phase strong { font-family: var(--font-display); font-size: 23px; line-height: 1.1; }
+.sessions .phase strong { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.1; }
 .sessions .phase svg { width: 24px; height: 24px; }
 .ph1 { background: #6b4630; } .ph2 { background: #2f6b45; } .ph3 { background: #8a5a2b; } .ph4 { background: #3f6f7a; } .ph5 { background: #5e4a6e; }
 .sessions .track { height: 18px; border-radius: 9px; }
