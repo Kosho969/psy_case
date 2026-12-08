@@ -67,7 +67,6 @@ Cada diapositiva tiene sus notas del orador en `<aside class="notes">` y su dura
 ### Reglas APA 7 aplicadas
 
 - Citas en el texto (Autor, año), *et al.* desde tres autores y "y" entre autores (versión en español). Varias obras en un mismo paréntesis van en orden alfabético.
-- Sigla definida en la primera cita: American Counseling Association [ACA], 2014. Después, ACA, 2014.
 - Figuras y tablas: número en **negrita**, título en *cursiva* debajo y *Nota.* al pie.
 - En las diapositivas con sustento teórico, el texto es del caso y la cita va al pie (`<p class="source">`). La explicación teórica está en las notas del orador.
 - La lista de referencias va como respaldo después de *Dudas y preguntas*: no se presenta, pero está disponible si el comité la pide. Orden alfabético, sangría francesa de 1.27 cm, cursivas, DOI como URL.

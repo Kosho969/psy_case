@@ -371,6 +371,7 @@ body.on-apertura .minitree { opacity: 0; pointer-events: none; }
 .sessions .phase { border-radius: 10px; padding: 14px 14px; color: #fff; min-height: 200px; display: flex; flex-direction: column; gap: 8px; font-size: 19px; line-height: 1.25; }
 .sessions .phase strong { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.1; }
 .sessions .phase svg { width: 24px; height: 24px; }
+.sessions .phase .cite { margin-top: auto; font-size: 15px; line-height: 1.25; opacity: 0.85; }
 .ph1 { background: #6b4630; } .ph2 { background: #2f6b45; } .ph3 { background: #8a5a2b; } .ph4 { background: #3f6f7a; } .ph5 { background: #5e4a6e; }
 .sessions .track { height: 18px; border-radius: 9px; }
 .sessions .track.mood { background: repeating-linear-gradient(90deg, var(--mango) 0 18px, #f6c768 18px 22px); }
@@ -570,6 +571,7 @@ html.is-reader, body.is-reader { height: auto; overflow: auto; background: var(-
 .reader .slides > section { padding-top: 76px !important; }
 .reader .sessions .phase { min-height: 150px; font-size: 13.5px; padding: 10px; }
 .reader .sessions .phase strong { font-size: 15.5px; }
+.reader .sessions .phase .cite { font-size: 11px; }
 .reader .sessions .num { width: 32px; height: 32px; line-height: 32px; font-size: 15px; }
 
 /* ——— Sustento teórico: solo la cita, al pie de la diapositiva ——— */
