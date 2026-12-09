@@ -60,6 +60,11 @@ import {
   Wind,
   Wrench,
   Zap,
+  ArrowDown,
+  Compass,
+  Heart,
+  MessageCircle,
+  Monitor,
 } from 'lucide';
 
 export const usedIcons = {
@@ -122,4 +127,9 @@ export const usedIcons = {
   Wind,
   Wrench,
   Zap,
+  ArrowDown,
+  Compass,
+  Heart,
+  MessageCircle,
+  Monitor,
 };
